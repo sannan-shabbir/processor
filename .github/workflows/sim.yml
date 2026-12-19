@@ -1,0 +1,11 @@
+name: simulate
+on: [push, pull_request]
+jobs:
+  single-cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - run: ./sim/run_single_cycle.sh
+      - name: Modular design compiles
+        run: iverilog -g2012 -o /tmp/modular.vvp rtl/modular_wip/*.v rtl/modular_wip/*.sv
