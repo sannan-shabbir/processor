@@ -26,20 +26,15 @@ module Data_Memory(clk,rst,WE,WD,A,RD);
     input [31:0]A,WD;
     output [31:0]RD;
 
-    reg [31:0] mem [1023:0];
+    // 1024 words; A is a byte address, so the word index is A[11:2].
+    reg [31:0] mem [0:1023];
 
     always @ (posedge clk)
     begin
         if(WE)
-            mem[A] <= WD;
+            mem[A[11:2]] <= WD;
     end
 
-    assign RD = (~rst) ? 32'd0 : mem[A];
-
-    initial begin
-        mem[28] = 32'h00000020;
-        //mem[40] = 32'h00000002;
-    end
-
+    assign RD = (~rst) ? 32'd0 : mem[A[11:2]];
 
 endmodule

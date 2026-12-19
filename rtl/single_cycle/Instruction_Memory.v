@@ -26,23 +26,16 @@ module Instruction_Memory(rst, A, RD);
     input [31:0] A;
     output [31:0] RD;
 
-    reg [31:0] mem [1023:0];
+    // 1024 words; A is a byte address, so the word index is A[11:2].
+    reg [31:0] mem [0:1023];
+    parameter PROGRAM = "programs/basic.hex";
 
-    assign RD = (~rst) ? {32{1'b0}} : mem[A];
-//    initial begin
-    
-////    $readmemh("C:\Users\lenovo\Desktop\processor\hexafile.txt",mem);
-    
-////    $display(" mem zero valuse: %0h", mem[1]);
-//    end
+    assign RD = (~rst) ? {32{1'b0}} : mem[A[11:2]];
+
+    integer i;
     initial begin
-         mem[0] = 32'h00a00213;
-        mem[4] = 32'h01400293;
-         mem[8] = 32'h00428333;
-        mem[12] = 32'h00602023;
-        mem[16] = 32'h00002383;
-        mem[20] = 32'h40438433;
-        mem[24] = 32'h00002a23;
+        for (i = 0; i < 1024; i = i + 1) mem[i] = 32'h00000063; // beq x0,x0,0: park the PC
+        $readmemh(PROGRAM, mem);
     end
 
 endmodule

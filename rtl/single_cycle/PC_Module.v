@@ -20,33 +20,18 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module PC_Module(clk,rst,PC,PC_Next,branch_taken,offset);
+module PC_Module(clk,rst,PC,PC_Next);
     input clk,rst;
     input [31:0]PC_Next;
     output reg [31:0]PC;
-    input branch_taken;
-    input offset;
 
+    // Next-PC selection (PC + 4, branch or jump target) is done in
+    // Single_Cycle_Top; this module only holds the PC register.
     always @(posedge clk)
     begin
         if(~rst)
             PC <= {32{1'b0}};
-        
-         
-            
-            else if (branch_taken)
-            PC <= PC + offset;
-            
-            else
-               PC <= PC_Next;
+        else
+            PC <= PC_Next;
     end
 endmodule
-
-
-
-
-
-
-
-
-

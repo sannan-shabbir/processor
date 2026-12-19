@@ -25,7 +25,9 @@ module Single_Cycle_Top(clk,rst);
     input clk,rst;
 
     wire [31:0] PC_Top,RD_Instr,RD1_Top,Imm_Ext_Top,ALUResult,ReadData,PCPlus4,RD2_Top,SrcB,Result;
-    wire RegWrite,MemWrite,ALUSrc,ResultSrc;
+    wire [31:0] PCTarget,PCNext;
+    wire RegWrite,MemWrite,ALUSrc,Branch,Jump,Zero,PCSrc;
+    wire [1:0]ResultSrc;
     wire [1:0]ImmSrc;
     wire [2:0]ALUControl_Top;
 
@@ -33,8 +35,20 @@ module Single_Cycle_Top(clk,rst);
         .clk(clk),
         .rst(rst),
         .PC(PC_Top),
-        .PC_Next(PCPlus4)
+        .PC_Next(PCNext)
     );
+
+    // Branch and jump target: PC + immediate
+    PC_Adder PC_Target_Adder(
+                    .a(PC_Top),
+                    .b(Imm_Ext_Top),
+                    .c(PCTarget)
+    );
+
+    // beq is taken when the ALU difference is zero, bne when it is not (funct3[0] = 1);
+    // jal always jumps.
+    assign PCSrc  = (Branch & (Zero ^ RD_Instr[12])) | Jump;
+    assign PCNext = PCSrc ? PCTarget : PCPlus4;
 
     PC_Adder PC_Adder(
                     .a(PC_Top),
@@ -62,7 +76,7 @@ module Single_Cycle_Top(clk,rst);
 
     Sign_Extend Sign_Extend(
                         .In(RD_Instr),
-                        .ImmSrc(ImmSrc[0]),
+                        .ImmSrc(ImmSrc),
                         .Imm_Ext(Imm_Ext_Top)
     );
 
@@ -80,7 +94,7 @@ module Single_Cycle_Top(clk,rst);
             .ALUControl(ALUControl_Top),
             .OverFlow(),
             .Carry(),
-            .Zero(),
+            .Zero(Zero),
             .Negative()
     );
 
@@ -91,7 +105,8 @@ module Single_Cycle_Top(clk,rst);
                             .ALUSrc(ALUSrc),
                             .MemWrite(MemWrite),
                             .ResultSrc(ResultSrc),
-                            .Branch(),
+                            .Branch(Branch),
+                            .Jump(Jump),
                             .funct3(RD_Instr[14:12]),
                             .funct7(RD_Instr[31:25]),
                             .ALUControl(ALUControl_Top)
@@ -106,11 +121,9 @@ module Single_Cycle_Top(clk,rst);
                         .RD(ReadData)
     );
 
-    Mux Mux_DataMemory_to_Register(
-                            .a(ALUResult),
-                            .b(ReadData),
-                            .s(ResultSrc),
-                            .c(Result)
-    );
+    // Write-back: ALU result, loaded data, or PC + 4 for jal
+    assign Result = (ResultSrc == 2'b01) ? ReadData :
+                    (ResultSrc == 2'b10) ? PCPlus4  :
+                                           ALUResult;
 
 endmodule

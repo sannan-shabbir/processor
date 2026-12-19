@@ -7,5 +7,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y iverilog
       - run: ./sim/run_single_cycle.sh
-      - name: Modular design compiles
-        run: iverilog -g2012 -o /tmp/modular.vvp rtl/modular_wip/*.v rtl/modular_wip/*.sv
+      - name: Modular exploration still compiles
+        run: iverilog -g2012 -o /tmp/modular.vvp explorations/modular_five_unit/*.v explorations/modular_five_unit/*.sv
