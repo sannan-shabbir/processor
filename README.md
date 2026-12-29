@@ -46,5 +46,5 @@ Not implemented: the other branch conditions (`blt`, `bge` and unsigned variants
 
 - **2 to 4 Oct 2024:** first versions of the fetch, decode, execute, memory and register units, written in the GitHub web editor (`explorations/first_web_versions/`).
 - **8 to 10 Oct 2024:** a parameterised five-unit SystemVerilog design (`explorations/modular_five_unit/`). Each unit compiles and the control decoder covers all six RV32I formats; I stopped before integrating the units and moved to the single-cycle core. CI still checks that it compiles.
-- **Oct 2024:** the single-cycle core in Vivado, with arithmetic, logic, load and store verified in Vivado simulation, during the NAVTTC chip design training where I later also taught.
+- **Oct 2024:** the single-cycle core in Vivado, with arithmetic, logic, load and store verified in Vivado simulation, during the NAVTTC chip design training.
 - **Dec 2026:** completed the branch path that the 2024 PC module had started (B and J immediates, target adder, PC select, link write-back), added `bne` and `jal`, hex program loading, two self-checking testbenches and CI.
