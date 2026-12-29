@@ -1,3 +1,5 @@
+// Based on RISCV_Single_Cycle_Core, Copyright 2023 MERL-DSU, Apache License 2.0 (see LICENSE-MERL-DSU).
+// Modified by Sannan Shabbir, 2024 and 2026, see README.md.
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 

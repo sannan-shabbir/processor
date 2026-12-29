@@ -42,6 +42,10 @@ Reset is active low: `rst = 0` holds the core in reset. In Vivado, put the `prog
 
 Not implemented: the other branch conditions (`blt`, `bge` and unsigned variants), `jalr`, shifts, `xor`, `lui` and `auipc`, byte and halfword memory access, and pipelining.
 
+## Source and credit
+
+The 2024 core started from a template used in the NAVTTC chip design training. That code matches the open-source project [RISCV_Single_Cycle_Core](https://github.com/merldsu/RISCV_Single_Cycle_Core) by MERL-DSU (Copyright 2023 MERL-DSU, Apache License 2.0, full text in `LICENSE-MERL-DSU`). The ALU, ALU decoder, multiplexer and PC adder are unchanged. The other modules in `rtl/single_cycle/` are modified versions, mainly to support `addi`, branches and jumps, to correct the `funct7` connection and to run the test programs in `programs/`. The two self-checking testbenches, the test programs and the designs in `explorations/` do not come from that project.
+
 ## History
 
 - **2 to 4 Oct 2024:** first versions of the fetch, decode, execute, memory and register units, written in the GitHub web editor (`explorations/first_web_versions/`).
